@@ -6,6 +6,7 @@ from time import sleep
 
 nome_do_jogo = 'Python Lucky Spin'
 simbolos = ["🍒", "🍋", "🔔", "💎", "🍀"]
+creditos = 500
 
 # MENU INICIAL
 
@@ -14,6 +15,7 @@ print(nome_do_jogo)
 print("=" * len(nome_do_jogo))
 
 print('Seja bem-vindo ao melhor cassino do Brasil.')
+print(f'Créditos: {creditos}')
 print()
 
 print('.: Iniciar jogo :.')
@@ -21,11 +23,18 @@ print('[1] - SIM')
 print('[2] - NÃO')
 
 while True:
-    escolha = input('> ')
+    escolha = input('Escolha: ')
 
     if escolha == "1":
-        print('... BOA SORTE ...')
-        break
+        valor_aposta = int(input('Valor da aposta (Min: 25 créditos): '))
+
+        if 25 <= valor_aposta <= creditos:
+            creditos -= valor_aposta
+            print('... BOA SORTE ...')
+            break
+
+        else:
+            print('Valor inválido. Verifique o mínimo e seu saldo.')
 
     elif escolha == "2":
         print('Finalizando jogo...')
@@ -46,6 +55,7 @@ if escolha == "1":
         print(f'/ {simbolo1} / {simbolo2} / {simbolo3} /')
 
         if simbolo1 == simbolo2 and simbolo2 == simbolo3:
+            creditos += valor_aposta + (valor_aposta / 2)
             print('BLIN BLIN BLIN BLIN')
             print('VOCÊ VENCEU !!!')
             break
