@@ -4,73 +4,129 @@ from time import sleep
 
 # CONFIGURAÇÕES DO JOGO
 
-nome_do_jogo = 'Python Lucky Spin'
+nome_do_jogo = 'PYTHON LUCKY SPIN'
 simbolos = ["🍒", "🍋", "🔔", "💎", "🍀"]
 creditos = 500
+aposta_minima = 25
+linha = "=" * 36
+
+# CABEÇALHO
+
+print(linha)
+print(nome_do_jogo.center(36))
+print(linha)
+print(f"Saldo inicial: {creditos} créditos")
+print()
 
 # MENU INICIAL
 
-print("=" * len(nome_do_jogo))
-print(nome_do_jogo)
-print("=" * len(nome_do_jogo))
-
-print('Seja bem-vindo ao melhor cassino do Brasil.')
-print(f'Créditos: {creditos}')
-print()
-
-print('.: Iniciar jogo :.')
-print('[1] - SIM')
-print('[2] - NÃO')
+iniciar_jogo = False
 
 while True:
-    escolha = input('Escolha: ')
+    print("O que deseja fazer?")
+    print("[1] Iniciar jogo")
+    print("[2] Sair")
+
+    escolha = input("Escolha: ").strip()
 
     if escolha == "1":
-        valor_aposta = int(input('Valor da aposta (Min: 25 créditos): '))
-
-        if 25 <= valor_aposta <= creditos:
-            creditos -= valor_aposta
-            print('... BOA SORTE ...')
-            break
-
-        else:
-            print('Valor inválido. Verifique o mínimo e seu saldo.')
+        iniciar_jogo = True
+        break
 
     elif escolha == "2":
-        print('Finalizando jogo...')
         break
 
     else:
-        print('Opção inválida. Tente novamente.')
+        print("\nOpção inválida. Escolha 1 ou 2.\n")
 
-# EXECUÇÃO DO JOGO
+# RODADAS DO JOGO
 
-if escolha == "1":
-    while True:
+if iniciar_jogo:
+
+    while creditos >= aposta_minima:
+
+        print("\n" + linha)
+        print("NOVA RODADA".center(36))
+        print(linha)
+        print(f"Saldo disponível: {creditos} créditos")
+
+        # VALOR DA APOSTA
+
+        try:
+            valor_aposta = int(input("Valor da aposta: "))
+        except ValueError:
+            print("Digite um número inteiro válido.")
+            continue
+
+        if not aposta_minima <= valor_aposta <= creditos:
+            print(
+                f"Aposta inválida. Mínimo: {aposta_minima} | "
+                f"Máximo: {creditos} créditos."
+            )
+            continue
+
+        # DESCONTO DA APOSTA
+
+        creditos -= valor_aposta
+
+        # GIRO DOS SÍMBOLOS
+
+        print("\nGirando...")
+        sleep(1)
+
         simbolo1 = choice(simbolos)
         simbolo2 = choice(simbolos)
         simbolo3 = choice(simbolos)
 
-        sleep(1)
-        print(f'/ {simbolo1} / {simbolo2} / {simbolo3} /')
+        print()
+        print(f"   | {simbolo1} | {simbolo2} | {simbolo3} |")
+        print()
 
-        if simbolo1 == simbolo2 and simbolo2 == simbolo3:
-            creditos += valor_aposta + (valor_aposta / 2)
-            print('BLIN BLIN BLIN BLIN')
-            print('VOCÊ VENCEU !!!')
-            break
+        # RESULTADO
+
+        if simbolo1 == simbolo2 == simbolo3:
+            premio = valor_aposta * 2
+            creditos += premio
+
+            print("🎉 PARABÉNS! VOCÊ VENCEU!")
+            print(f"Prêmio recebido: {premio} créditos")
 
         else:
-            print('===============')
-            print('VOCÊ PERDEU !!!')
-            print('===============')
+            print("Você não ganhou desta vez.")
+            print(f"Valor perdido: {valor_aposta} créditos")
 
-        escolha_continua = input('Continuar? [S/N]: ').upper()
+        # SALDO ATUALIZADO
 
-        while escolha_continua not in ["S", "N"]:
-            print('Opção inválida. Digite S ou N.')
-            escolha_continua = input('Continuar? [S/N]: ').upper()
+        print(linha)
+        print(f"Saldo atual: {creditos} créditos")
+        print(linha)
+
+        # VERIFICA SE AINDA PODE JOGAR
+
+        if creditos < aposta_minima:
+            print("\nCréditos insuficientes para outra rodada.")
+            break
+
+        # DECISÃO DE CONTINUAR
+
+        while True:
+            escolha_continua = input(
+                "\nDeseja continuar? [S/N]: "
+            ).strip().upper()
+
+            if escolha_continua in ("S", "N"):
+                break
+
+            print("Resposta inválida. Digite S ou N.")
 
         if escolha_continua == "N":
-            print('Obrigado por jogar.')
             break
+
+# ENCERRAMENTO
+
+print("\n" + linha)
+print("FIM DE JOGO".center(36))
+print(linha)
+print(f"Saldo final: {creditos} créditos")
+print("Obrigado por jogar!")
+print(linha)
