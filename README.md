@@ -2,7 +2,7 @@
 
 Jogo de caça-níquel desenvolvido em Python para fins educacionais.
 
-O projeto tem como objetivo praticar conceitos fundamentais de programação, como estruturas de repetição, condicionais, tratamento de erros, variáveis, acumuladores e geração de valores aleatórios.
+O projeto tem como objetivo praticar conceitos fundamentais de programação, como estruturas de repetição, condicionais, tratamento de erros, variáveis, acumuladores, listas, dicionários e geração de valores aleatórios.
 
 ## Funcionalidades
 
@@ -23,6 +23,12 @@ O projeto tem como objetivo praticar conceitos fundamentais de programação, co
   - Total apostado.
   - Total recebido em prêmios.
   - Saldo final.
+- Histórico detalhado das rodadas:
+  - Número da rodada.
+  - Símbolos sorteados.
+  - Valor apostado.
+  - Resultado da rodada.
+  - Prêmio recebido.
 
 ## Regras do jogo
 
@@ -32,7 +38,9 @@ O projeto tem como objetivo praticar conceitos fundamentais de programação, co
 - Em caso de vitória, recebe 2 vezes o valor apostado.
 - Em caso de derrota, perde o valor apostado.
 - O jogo termina quando o jogador decide sair ou não possui créditos suficientes para uma nova rodada.
-- Ao finalizar uma partida, o jogo apresenta um resumo com as estatísticas da sessão.
+- Ao finalizar uma partida, o jogo apresenta um resumo com as estatísticas da sessão e o histórico das rodadas realizadas.
+
+**Observação:** O histórico é armazenado em memória durante a execução do programa. Ao encerrar o jogo, os registros são perdidos.
 
 ## Tecnologias utilizadas
 
@@ -57,4 +65,4 @@ Projeto pessoal desenvolvido para praticar e aprimorar conhecimentos em Python, 
 
 ## Versão
 
-V0.3
+V0.4
