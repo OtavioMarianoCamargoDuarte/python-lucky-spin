@@ -10,6 +10,14 @@ creditos = 500
 aposta_minima = 25
 linha = "=" * 36
 
+# VARIÁVEIS DE CONTADORES E ACUMULADORES
+
+total_rodadas = 0
+total_vitorias = 0
+total_derrotas = 0
+total_apostado = 0
+total_premios = 0
+
 # CABEÇALHO
 
 print(linha)
@@ -68,6 +76,8 @@ if iniciar_jogo:
         # DESCONTO DA APOSTA
 
         creditos -= valor_aposta
+        total_rodadas += 1
+        total_apostado += valor_aposta
 
         # GIRO DOS SÍMBOLOS
 
@@ -87,11 +97,15 @@ if iniciar_jogo:
         if simbolo1 == simbolo2 == simbolo3:
             premio = valor_aposta * 2
             creditos += premio
+            total_vitorias += 1
+            total_premios += premio
 
             print("🎉 PARABÉNS! VOCÊ VENCEU!")
             print(f"Prêmio recebido: {premio} créditos")
 
         else:
+            total_derrotas += 1
+
             print("Você não ganhou desta vez.")
             print(f"Valor perdido: {valor_aposta} créditos")
 
@@ -122,11 +136,25 @@ if iniciar_jogo:
         if escolha_continua == "N":
             break
 
+    # RESUMO DA SESSÃO
+
+    print("\n" + linha)
+    print("RESUMO DA SESSÃO".center(36))
+    print(linha)
+    print()
+    print(f"Rodadas realizadas: {total_rodadas} rodadas")
+    print(f"Vitórias: {total_vitorias}")
+    print(f"Derrotas: {total_derrotas}")
+    print()
+    print(f"Total apostado: {total_apostado} créditos")
+    print(f"Total recebido em prêmios: {total_premios} créditos")
+
 # ENCERRAMENTO
 
 print("\n" + linha)
 print("FIM DE JOGO".center(36))
 print(linha)
 print(f"Saldo final: {creditos} créditos")
-print("Obrigado por jogar!")
+print(linha)
+print("OBRIGADO POR JOGAR!".center(36))
 print(linha)
